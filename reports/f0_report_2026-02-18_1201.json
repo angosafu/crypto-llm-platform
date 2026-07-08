@@ -1,0 +1,492 @@
+{
+  "generated_at_utc": "2026-02-18 12:01:42 UTC",
+  "totals": {
+    "bot_signals": 25221,
+    "signal_performance": 6438
+  },
+  "execution_counts": {
+    "all": [
+      {
+        "execution_type": "STANDARD",
+        "qty": 3114
+      },
+      {
+        "execution_type": "DAY_MODE_BLOCKED",
+        "qty": 2108
+      },
+      {
+        "execution_type": "DAY_MODE",
+        "qty": 494
+      },
+      {
+        "execution_type": "PENDING",
+        "qty": 474
+      },
+      {
+        "execution_type": "SWING_MODE",
+        "qty": 235
+      },
+      {
+        "execution_type": "SIGNAL_ONLY_ASSET_OFF",
+        "qty": 13
+      }
+    ],
+    "last_24h": [
+      {
+        "execution_type": "DAY_MODE_BLOCKED",
+        "qty": 295
+      },
+      {
+        "execution_type": "DAY_MODE",
+        "qty": 15
+      },
+      {
+        "execution_type": "SIGNAL_ONLY_ASSET_OFF",
+        "qty": 13
+      },
+      {
+        "execution_type": "PENDING",
+        "qty": 2
+      }
+    ],
+    "last_7d": [
+      {
+        "execution_type": "DAY_MODE_BLOCKED",
+        "qty": 1184
+      },
+      {
+        "execution_type": "PENDING",
+        "qty": 367
+      },
+      {
+        "execution_type": "DAY_MODE",
+        "qty": 31
+      },
+      {
+        "execution_type": "SIGNAL_ONLY_ASSET_OFF",
+        "qty": 13
+      }
+    ]
+  },
+  "winrate": {
+    "all": [
+      {
+        "execution_type": "DAY_MODE",
+        "tp_hits": 187,
+        "sl_hits": 194
+      }
+    ],
+    "last_7d": [
+      {
+        "execution_type": "DAY_MODE",
+        "tp_hits": 7,
+        "sl_hits": 4
+      }
+    ]
+  },
+  "day_mode_block_reasons_24h": [
+    {
+      "block_reason": "STRUCTURE_MISMATCH_EMA200 (Price < EMA200)",
+      "qty": 60
+    },
+    {
+      "block_reason": "ALIGNMENT_MISMATCH_EMAS (EMA50 < EMA200)",
+      "qty": 55
+    },
+    {
+      "block_reason": "ALIGNMENT_MISMATCH_EMAS (EMA50 > EMA200)",
+      "qty": 29
+    },
+    {
+      "block_reason": "STRUCTURE_MISMATCH_EMA200 (Price > EMA200)",
+      "qty": 19
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0021 > 0.0015",
+      "qty": 5
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0043 > 0.0015",
+      "qty": 4
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0038 > 0.0015",
+      "qty": 4
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0028 > 0.0015",
+      "qty": 4
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0066 > 0.0015",
+      "qty": 3
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0065 > 0.0015",
+      "qty": 3
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0046 > 0.0015",
+      "qty": 3
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0040 > 0.0015",
+      "qty": 3
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0036 > 0.0015",
+      "qty": 3
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0030 > 0.0015",
+      "qty": 3
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0026 > 0.0015",
+      "qty": 3
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0025 > 0.0015",
+      "qty": 3
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0057 > 0.0015",
+      "qty": 2
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0049 > 0.0015",
+      "qty": 2
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0035 > 0.0015",
+      "qty": 2
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0026 > 0.0020",
+      "qty": 2
+    }
+  ],
+  "assets": [
+    {
+      "symbol": "ADAUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "AVAXUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "BIGTIMEUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "BNBUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "BTCUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "ETHUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "INJUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "LINKUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "NEARUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "PEPEUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "SHIBUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "SOLUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "SUIUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "TRXUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "WUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "XLMUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "XRPUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    }
+  ],
+  "telemetry": {
+    "day_mode_evals": {
+      "exists": true,
+      "lines": 866,
+      "stage_counts": {
+        "structure": 472,
+        "guardrail": 243,
+        "alpha": 24,
+        "final": 6,
+        "alpha_governance": 60,
+        "quality": 46,
+        "timing": 3,
+        "structure_soft_override": 12
+      },
+      "blocked_reasons_top": [
+        [
+          "Guardrail Block: SL_HIT 6/6",
+          135
+        ],
+        [
+          "ALIGNMENT_MISMATCH_EMAS (EMA50 < EMA200)",
+          104
+        ],
+        [
+          "STRUCTURE_MISMATCH_EMA200 (Price < EMA200)",
+          93
+        ],
+        [
+          "Guardrail Block: SL_HIT 5/6",
+          68
+        ],
+        [
+          "ALIGNMENT_MISMATCH_EMAS (EMA50 > EMA200)",
+          53
+        ],
+        [
+          "STRUCTURE_MISMATCH_EMA200 (Price > EMA200)",
+          49
+        ],
+        [
+          "Guardrail Block: SL_HIT 3/6",
+          20
+        ],
+        [
+          "Guardrail Block: SL_HIT 4/6",
+          20
+        ],
+        [
+          "ALPHA_GOV_BLOCK(structure): STRUCTURE_MISMATCH_EMA200 (Price > EMA200)",
+          10
+        ],
+        [
+          "ALPHA_GOV_BLOCK(structure): ALIGNMENT_MISMATCH_EMAS (EMA50 < EMA200)",
+          9
+        ],
+        [
+          "ALPHA_GOV_BLOCK(structure): ALIGNMENT_MISMATCH_EMAS (EMA50 > EMA200)",
+          7
+        ],
+        [
+          "PULLBACK_TOO_FAR: 0.0021 > 0.0015",
+          6
+        ],
+        [
+          "PULLBACK_TOO_FAR: 0.0040 > 0.0015",
+          5
+        ],
+        [
+          "PULLBACK_TOO_FAR: 0.0043 > 0.0015",
+          5
+        ],
+        [
+          "PULLBACK_TOO_FAR: 0.0057 > 0.0015",
+          4
+        ],
+        [
+          "PULLBACK_TOO_FAR: 0.0028 > 0.0015",
+          4
+        ],
+        [
+          "PULLBACK_TOO_FAR: 0.0038 > 0.0015",
+          4
+        ],
+        [
+          "PULLBACK_TOO_FAR: 0.0101 > 0.0015",
+          3
+        ],
+        [
+          "PULLBACK_TOO_FAR: 0.0026 > 0.0020",
+          3
+        ],
+        [
+          "PULLBACK_TOO_FAR: 0.0066 > 0.0015",
+          3
+        ]
+      ],
+      "executed_stage_counts": {
+        "alpha": 24,
+        "final": 6,
+        "structure_soft_override": 12
+      },
+      "last_event": {
+        "ts": "2026-02-18T11:59:01.995098",
+        "symbol": "LINKUSDT",
+        "stage": "structure",
+        "executed": false,
+        "reason": "PULLBACK_TOO_FAR: 0.0026 > 0.0020",
+        "signal_type": "ENTRY_SHORT",
+        "adx_15m": 20.15063917798579,
+        "continuation_regime": false,
+        "reason_code": "PULLBACK_TOO_FAR",
+        "block_class": "SOFT",
+        "metrics": {
+          "pullback_dist_pct": 0.002563281860411291,
+          "pullback_limit_pct": 0.0019500000000000001,
+          "pullback_base_pct": 0.0015,
+          "pullback_adx_mult": 1.3,
+          "pullback_atr_floor_pct": 0.0005629315641347327,
+          "ema20": 8.825564570217201,
+          "ema50": 8.853068793785605,
+          "ema200": 8.855153252158397,
+          "last_close": 8.803
+        }
+      }
+    },
+    "swing_shadow_eval": {
+      "exists": true,
+      "lines": 15,
+      "shadow_candidate_true": 0,
+      "would_execute_true": 14,
+      "last_event": {
+        "ts": "2026-02-17T02:45:34.264421",
+        "symbol": "BTCUSDT",
+        "confidence": 0.5,
+        "primary_threshold": 0.0,
+        "shadow_threshold": 0.75,
+        "adx_15m": 100.0,
+        "origin": "TREND",
+        "signal": "ENTRY_LONG",
+        "shadow_candidate": false,
+        "allow_sub80_live": false,
+        "would_execute": true
+      }
+    },
+    "execution_latency": {
+      "exists": true,
+      "lines": 494,
+      "avg_sec": 89780.371,
+      "p95_sec": 74.949,
+      "max_sec": 4040794.267,
+      "by_execution_type": {
+        "DAY_MODE_BLOCKED": {
+          "n": 420,
+          "avg_sec": 57606.269,
+          "p95_sec": 73.803,
+          "max_sec": 4040794.207
+        },
+        "SWING_MODE": {
+          "n": 5,
+          "avg_sec": 4030465.317,
+          "p95_sec": 4040776.902,
+          "max_sec": 4040794.267
+        },
+        "PENDING": {
+          "n": 40,
+          "avg_sec": 65.572,
+          "p95_sec": 72.282,
+          "max_sec": 75.994
+        },
+        "DAY_MODE": {
+          "n": 16,
+          "avg_sec": 66.754,
+          "p95_sec": 75.635,
+          "max_sec": 77.651
+        },
+        "SIGNAL_ONLY_ASSET_OFF": {
+          "n": 13,
+          "avg_sec": 65.592,
+          "p95_sec": 70.927,
+          "max_sec": 77.513
+        }
+      },
+      "last_event": {
+        "ts": "2026-02-18T11:59:02.004440",
+        "signal_id": 25222,
+        "symbol": "LINKUSDT",
+        "signal": "ENTRY_SHORT",
+        "execution_type": "DAY_MODE_BLOCKED",
+        "executed_live": false,
+        "candle_ts": "2026-02-18T11:58:00",
+        "decision_lag_sec": 62.004,
+        "confidence": 0.7917,
+        "origin": "TREND",
+        "block_reason": "PULLBACK_TOO_FAR: 0.0026 > 0.0020",
+        "block_class": "SOFT",
+        "reason_code": "PULLBACK_TOO_FAR"
+      }
+    },
+    "block_decisions": {
+      "exists": true,
+      "lines": 433,
+      "by_class": {
+        "HARD": 236,
+        "SOFT": 184,
+        "INFO": 13
+      },
+      "by_reason_code": {
+        "UNKNOWN": 6,
+        "PULLBACK_TOO_FAR": 128,
+        "STRUCTURE_MISMATCH_EMA200": 116,
+        "ALIGNMENT_MISMATCH_EMAS": 114,
+        "TREND_QUALITY_BLOCK": 44,
+        "TIMING_ANTI_CLIMAX": 1,
+        "TIMING_IMPULSE_EXHAUSTION": 1,
+        "STRUCTURE_MISMATCH_EMA200_NEAR": 9,
+        "ASSET_TRADING_INACTIVE": 13,
+        "TIMING_NULL_CANDLE": 1
+      },
+      "last_event": {
+        "ts": "2026-02-18T11:59:02.004507",
+        "signal_id": 25222,
+        "symbol": "LINKUSDT",
+        "signal": "ENTRY_SHORT",
+        "execution_type": "DAY_MODE_BLOCKED",
+        "block_reason": "PULLBACK_TOO_FAR: 0.0026 > 0.0020",
+        "block_class": "SOFT",
+        "reason_code": "PULLBACK_TOO_FAR",
+        "rollout_stage": "FULL"
+      }
+    }
+  }
+}

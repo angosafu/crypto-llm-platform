@@ -1,0 +1,79 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+.env.*
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Node / JS
+node_modules/
+dist/
+build/
+.npm
+.yarn
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Project Specific
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
+*.sqlite.bak
+*.db
+okx_trades.csv
+okx_errors.csv
+bot_signals.db
+
+# Secrets - never commit
+credenciales_okx.txt
+*credenciales*
+*.pem
+*.key
+
+# Backups / archives
+*.tar.gz
+*.tar.gz.part_*
+*.zip
+Backup_*
+backup_*
+
+# DB dumps
+dump_all.sql
+
+# Temp/orphaned files
+.fuse_hidden*
+
+# Backup/cache cruft
+*.bak
+.firebase/

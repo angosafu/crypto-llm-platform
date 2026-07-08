@@ -1,0 +1,637 @@
+{
+  "generated_at_utc": "2026-02-19T12:06:12Z",
+  "scope": "Motivos de bloqueo configurados + parámetros efectivos",
+  "runtime_snapshot": {
+    "ROLLOUT_STAGE": "FULL",
+    "GUARDRAIL_ENABLED": false,
+    "ALLOW_SUB80_EXECUTION": false,
+    "ROLLOUT_AUTO_GUARD_ENABLED": true
+  },
+  "motivos": {
+    "day_mode_precheck": [
+      {
+        "reason_code": "NOT_ENTRY_SIGNAL",
+        "reason_template": "Not an ENTRY signal",
+        "descripcion_es": "No es señal de entrada válida (ENTRY_LONG/ENTRY_SHORT).",
+        "severidad": "HARD",
+        "condicion": "signal_type no es ENTRY_LONG ni ENTRY_SHORT",
+        "config": {}
+      },
+      {
+        "reason_code": "INSUFFICIENT_5M_HISTORY",
+        "reason_template": "Insufficient 5m History: N < 200",
+        "descripcion_es": "No hay suficientes velas 5m para evaluar estructura.",
+        "severidad": "HARD",
+        "condicion": "len(candles_5m) < 200",
+        "config": {
+          "min_5m_candles": 200
+        }
+      },
+      {
+        "reason_code": "EMA_CALC_FAILED",
+        "reason_template": "EMA Calc failed",
+        "descripcion_es": "Falló cálculo EMA20/50/200.",
+        "severidad": "HARD",
+        "condicion": "No se pudo calcular alguna EMA",
+        "config": {
+          "ema_period": 20,
+          "ema_fast": 50,
+          "ema_macro": 200
+        }
+      }
+    ],
+    "day_mode_structure": [
+      {
+        "reason_code": "STRUCTURE_MISMATCH_EMA200",
+        "reason_template": "STRUCTURE_MISMATCH_EMA200 (Price < EMA200 | Price > EMA200)",
+        "descripcion_es": "Desalineación con EMA200 (macro).",
+        "severidad": "HARD",
+        "condicion": "LONG exige precio>=EMA200; SHORT exige precio<=EMA200",
+        "config": {
+          "ema_macro": 200,
+          "ema200_soft_override_enabled": true,
+          "ema200_soft_override_max_dist_pct": 0.0025,
+          "ema200_soft_override_require_ema50_side": true,
+          "btc_ema200_soft_override_max_dist_pct": 0.0035
+        }
+      },
+      {
+        "reason_code": "STRUCTURE_MISMATCH_EMA200_NEAR",
+        "reason_template": "STRUCTURE_MISMATCH_EMA200_NEAR (Price ± EMA200 by X)",
+        "descripcion_es": "Desalineación cerca de EMA200 (bloqueo suave).",
+        "severidad": "SOFT",
+        "condicion": "Misma regla EMA200 pero dentro del umbral near",
+        "config": {
+          "enable_ema200_near_override": true,
+          "ema200_near_override_adx_min": 16.0,
+          "ema200_near_override_adx_relax_enabled": true,
+          "ema200_near_override_adx_relax_dist_pct": 0.0012,
+          "ema200_near_override_adx_relax": 1.0,
+          "ema200_near_override_adx_floor_default": 14.0,
+          "ema200_near_override_slope_guard_enabled": true,
+          "ema200_near_override_adx_floor_by_symbol": {
+            "ADAUSDT": 14.0,
+            "AVAXUSDT": 14.2,
+            "BIGTIMEUSDT": 14.7,
+            "BNBUSDT": 13.8,
+            "BTCUSDT": 13.6,
+            "DOGEUSDT": 14.0,
+            "ETHUSDT": 13.9,
+            "INJUSDT": 14.4,
+            "LINKUSDT": 14.2,
+            "NEARUSDT": 14.5,
+            "PEPEUSDT": 14.8,
+            "SHIBUSDT": 14.8,
+            "SOLUSDT": 13.8,
+            "SUIUSDT": 14.4,
+            "TRXUSDT": 14.0,
+            "WUSDT": 14.7,
+            "XLMUSDT": 14.5,
+            "XRPUSDT": 13.9
+          }
+        }
+      },
+      {
+        "reason_code": "ALIGNMENT_MISMATCH_EMAS",
+        "reason_template": "ALIGNMENT_MISMATCH_EMAS (EMA50 < EMA200 | EMA50 > EMA200)",
+        "descripcion_es": "EMA50 y EMA200 no están alineadas con la dirección de la señal.",
+        "severidad": "HARD",
+        "condicion": "LONG exige EMA50>EMA200; SHORT exige EMA50<EMA200",
+        "config": {
+          "ema_fast": 50,
+          "ema_macro": 200
+        }
+      },
+      {
+        "reason_code": "PULLBACK_TOO_FAR",
+        "reason_template": "PULLBACK_TOO_FAR: dist > max_dist",
+        "descripcion_es": "Precio demasiado alejado de EMA20 para entrada de pullback.",
+        "severidad": "SOFT",
+        "condicion": "|precio-EMA20|/precio > límite dinámico",
+        "config": {
+          "day_ema20_pullback_pct_base": 0.0015,
+          "day_pullback_adaptive_enabled": true,
+          "day_pullback_adx_mid": 20.0,
+          "day_pullback_adx_strong": 30.0,
+          "day_pullback_adx_mid_mult": 1.3,
+          "day_pullback_adx_strong_mult": 2.0,
+          "day_pullback_atr_pct_mult": 0.25,
+          "day_pullback_cap_mult": 3.0,
+          "btc_day_pullback_adx_mid_mult": 1.45,
+          "btc_day_pullback_adx_strong_mult": 2.4
+        }
+      }
+    ],
+    "day_mode_quality": [
+      {
+        "reason_code": "TREND_QUALITY_BLOCK",
+        "reason_template": "Trend Quality Block: SQUEEZE_EMA_DIST | CHOP_FLAT_EMA200 | CHOP_CROSSES | CHOP_BB_WIDTH",
+        "descripcion_es": "Tendencia sin calidad suficiente (compresión/lateralidad/chop).",
+        "severidad": "SOFT",
+        "condicion": "Se activa si falla uno o más subfiltros de calidad",
+        "config": {
+          "day_squeeze_min_pct_default": 0.0008,
+          "day_squeeze_min_pct_btc": 0.0006,
+          "ema200_slope_min_pct": 0.00015,
+          "ema200_crosses_lookback": 30,
+          "ema200_crosses_max": 6,
+          "bb_width_min": 0.012
+        }
+      }
+    ],
+    "day_mode_timing": [
+      {
+        "reason_code": "TIMING_NO_DATA",
+        "reason_template": "No Data",
+        "descripcion_es": "Sin velas de timing (1m).",
+        "severidad": "HARD",
+        "condicion": "candles_1m vacío",
+        "config": {}
+      },
+      {
+        "reason_code": "TIMING_ANTI_CLIMAX",
+        "reason_template": "Anti-Climax: Range > climax_atr_mult * ATR",
+        "descripcion_es": "Vela de clímax demasiado extendida.",
+        "severidad": "SOFT",
+        "condicion": "rango_1m > ATR5m * climax_atr_mult",
+        "config": {
+          "climax_atr_mult_default": 1.5,
+          "climax_atr_mult_btc": 1.6
+        }
+      },
+      {
+        "reason_code": "TIMING_NULL_CANDLE",
+        "reason_template": "Null Candle: Range < min_trigger_range_atr * ATR",
+        "descripcion_es": "Vela de activación sin rango mínimo.",
+        "severidad": "SOFT",
+        "condicion": "rango_1m < ATR5m * min_trigger_range_atr",
+        "config": {
+          "min_trigger_range_atr_default": 0.1,
+          "min_trigger_range_atr_btc": 0.1
+        }
+      },
+      {
+        "reason_code": "TIMING_VWAP_HOLD_FAIL",
+        "reason_template": "Timing Block: Price vs VWAP (legacy/fallback)",
+        "descripcion_es": "Precio no respeta VWAP de hold en modo legacy o fallback.",
+        "severidad": "SOFT",
+        "condicion": "LONG exige precio>=VWAP; SHORT exige precio<=VWAP",
+        "config": {
+          "use_vwap_hold": true,
+          "vwap_legacy_window_1m": 50
+        }
+      },
+      {
+        "reason_code": "TIMING_VWAP_SESSION_FAIL",
+        "reason_template": "Timing Block: Price vs VWAP_SESSION",
+        "descripcion_es": "Falla el filtro de VWAP de sesión (bloqueo duro).",
+        "severidad": "HARD",
+        "condicion": "LONG exige precio>=VWAP_SESSION; SHORT exige precio<=VWAP_SESSION",
+        "config": {
+          "dual_vwap_enabled": true,
+          "vwap_primary_tolerance_pct": 0.0
+        }
+      },
+      {
+        "reason_code": "TIMING_VWAP_SECONDARY_DIVERGENCE",
+        "reason_template": "Timing Block: Price vs VWAP_SECONDARY",
+        "descripcion_es": "Falla VWAP secundario cuando el símbolo está en modo LIVE.",
+        "severidad": "SOFT",
+        "condicion": "Divergencia con VWAP secundario y dual_vwap_mode=LIVE",
+        "config": {
+          "default": {
+            "dual_vwap_mode": "SHADOW",
+            "vwap_secondary_tf_minutes": 5,
+            "vwap_secondary_window": 24,
+            "vwap_secondary_tolerance_pct": 0.00035,
+            "vwap_secondary_block_class": "SOFT"
+          },
+          "by_symbol": {
+            "ADAUSDT": {
+              "dual_vwap_mode": "LIVE",
+              "vwap_secondary_window": 24,
+              "vwap_secondary_tolerance_pct": 0.00052,
+              "pullback_soft_override_max_ratio": 1.2,
+              "pullback_soft_override_max_excess_pct": 0.00062,
+              "ema200_near_override_adx_floor": 14.0
+            },
+            "AVAXUSDT": {
+              "dual_vwap_mode": "LIVE",
+              "vwap_secondary_window": 30,
+              "vwap_secondary_tolerance_pct": 0.00068,
+              "pullback_soft_override_max_ratio": 1.19,
+              "pullback_soft_override_max_excess_pct": 0.00068,
+              "ema200_near_override_adx_floor": 14.2
+            },
+            "BIGTIMEUSDT": {
+              "dual_vwap_mode": "SHADOW",
+              "vwap_secondary_window": 36,
+              "vwap_secondary_tolerance_pct": 0.001,
+              "pullback_soft_override_max_ratio": 1.17,
+              "pullback_soft_override_max_excess_pct": 0.0009,
+              "ema200_near_override_adx_floor": 14.7
+            },
+            "BNBUSDT": {
+              "dual_vwap_mode": "LIVE",
+              "vwap_secondary_window": 24,
+              "vwap_secondary_tolerance_pct": 0.00048,
+              "pullback_soft_override_max_ratio": 1.21,
+              "pullback_soft_override_max_excess_pct": 0.00058,
+              "ema200_near_override_adx_floor": 13.8
+            },
+            "BTCUSDT": {
+              "dual_vwap_mode": "LIVE",
+              "vwap_secondary_window": 24,
+              "vwap_secondary_tolerance_pct": 0.00045,
+              "pullback_soft_override_max_ratio": 1.24,
+              "pullback_soft_override_max_excess_pct": 0.0007,
+              "ema200_near_override_adx_floor": 13.6
+            },
+            "DOGEUSDT": {
+              "dual_vwap_mode": "LIVE",
+              "vwap_secondary_window": 24,
+              "vwap_secondary_tolerance_pct": 0.00055,
+              "pullback_soft_override_max_ratio": 1.2,
+              "pullback_soft_override_max_excess_pct": 0.00064,
+              "ema200_near_override_adx_floor": 14.0
+            },
+            "ETHUSDT": {
+              "dual_vwap_mode": "LIVE",
+              "vwap_secondary_window": 24,
+              "vwap_secondary_tolerance_pct": 0.0004,
+              "pullback_soft_override_max_ratio": 1.2,
+              "pullback_soft_override_max_excess_pct": 0.0005,
+              "ema200_near_override_adx_floor": 13.9
+            },
+            "INJUSDT": {
+              "dual_vwap_mode": "LIVE",
+              "vwap_secondary_window": 30,
+              "vwap_secondary_tolerance_pct": 0.00075,
+              "pullback_soft_override_max_ratio": 1.18,
+              "pullback_soft_override_max_excess_pct": 0.00074,
+              "ema200_near_override_adx_floor": 14.4
+            },
+            "LINKUSDT": {
+              "dual_vwap_mode": "LIVE",
+              "vwap_secondary_window": 30,
+              "vwap_secondary_tolerance_pct": 0.0007,
+              "pullback_soft_override_max_ratio": 1.19,
+              "pullback_soft_override_max_excess_pct": 0.0007,
+              "ema200_near_override_adx_floor": 14.2
+            },
+            "NEARUSDT": {
+              "dual_vwap_mode": "LIVE",
+              "vwap_secondary_window": 30,
+              "vwap_secondary_tolerance_pct": 0.0008,
+              "pullback_soft_override_max_ratio": 1.18,
+              "pullback_soft_override_max_excess_pct": 0.00078,
+              "ema200_near_override_adx_floor": 14.5
+            },
+            "PEPEUSDT": {
+              "dual_vwap_mode": "SHADOW",
+              "vwap_secondary_window": 36,
+              "vwap_secondary_tolerance_pct": 0.0011,
+              "pullback_soft_override_max_ratio": 1.16,
+              "pullback_soft_override_max_excess_pct": 0.00095,
+              "ema200_near_override_adx_floor": 14.8
+            },
+            "SHIBUSDT": {
+              "dual_vwap_mode": "SHADOW",
+              "vwap_secondary_window": 36,
+              "vwap_secondary_tolerance_pct": 0.0011,
+              "pullback_soft_override_max_ratio": 1.16,
+              "pullback_soft_override_max_excess_pct": 0.00095,
+              "ema200_near_override_adx_floor": 14.8
+            },
+            "SOLUSDT": {
+              "dual_vwap_mode": "LIVE",
+              "vwap_secondary_window": 24,
+              "vwap_secondary_tolerance_pct": 0.00042,
+              "pullback_soft_override_max_ratio": 1.22,
+              "pullback_soft_override_max_excess_pct": 0.00055,
+              "ema200_near_override_adx_floor": 13.8
+            },
+            "SUIUSDT": {
+              "dual_vwap_mode": "LIVE",
+              "vwap_secondary_window": 30,
+              "vwap_secondary_tolerance_pct": 0.00078,
+              "pullback_soft_override_max_ratio": 1.18,
+              "pullback_soft_override_max_excess_pct": 0.00076,
+              "ema200_near_override_adx_floor": 14.4
+            },
+            "TRXUSDT": {
+              "dual_vwap_mode": "LIVE",
+              "vwap_secondary_window": 24,
+              "vwap_secondary_tolerance_pct": 0.00054,
+              "pullback_soft_override_max_ratio": 1.2,
+              "pullback_soft_override_max_excess_pct": 0.00062,
+              "ema200_near_override_adx_floor": 14.0
+            },
+            "WUSDT": {
+              "dual_vwap_mode": "SHADOW",
+              "vwap_secondary_window": 36,
+              "vwap_secondary_tolerance_pct": 0.001,
+              "pullback_soft_override_max_ratio": 1.17,
+              "pullback_soft_override_max_excess_pct": 0.0009,
+              "ema200_near_override_adx_floor": 14.7
+            },
+            "XLMUSDT": {
+              "dual_vwap_mode": "LIVE",
+              "vwap_secondary_window": 30,
+              "vwap_secondary_tolerance_pct": 0.00082,
+              "pullback_soft_override_max_ratio": 1.18,
+              "pullback_soft_override_max_excess_pct": 0.0008,
+              "ema200_near_override_adx_floor": 14.5
+            },
+            "XRPUSDT": {
+              "dual_vwap_mode": "LIVE",
+              "vwap_secondary_window": 24,
+              "vwap_secondary_tolerance_pct": 0.0005,
+              "pullback_soft_override_max_ratio": 1.21,
+              "pullback_soft_override_max_excess_pct": 0.0006,
+              "ema200_near_override_adx_floor": 13.9
+            }
+          }
+        }
+      },
+      {
+        "reason_code": "TIMING_VWAP_SECONDARY_DIVERGENCE_SHADOW",
+        "reason_template": "Timing Shadow: Price vs VWAP_SECONDARY",
+        "descripcion_es": "Divergencia de VWAP secundario en modo SHADOW (se registra, no bloquea live).",
+        "severidad": "SOFT",
+        "condicion": "Divergencia con VWAP secundario y dual_vwap_mode=SHADOW",
+        "config": {
+          "default_dual_vwap_mode": "SHADOW",
+          "symbols_in_shadow": [
+            "BIGTIMEUSDT",
+            "PEPEUSDT",
+            "SHIBUSDT",
+            "WUSDT"
+          ]
+        }
+      },
+      {
+        "reason_code": "TIMING_EMA_HOLD_FAIL",
+        "reason_template": "Timing Block: Price vs EMA20",
+        "descripcion_es": "Precio no sostiene EMA20 en timing.",
+        "severidad": "SOFT",
+        "condicion": "LONG exige precio>=EMA20; SHORT exige precio<=EMA20",
+        "config": {
+          "use_ema_hold": true,
+          "ema_period": 20
+        }
+      },
+      {
+        "reason_code": "TIMING_IMPULSE_EXHAUSTION",
+        "reason_template": "Impulse Exhaustion: N consecutive candles",
+        "descripcion_es": "Demasiadas velas consecutivas del mismo color (entrada tardía).",
+        "severidad": "SOFT",
+        "condicion": "count_consecutivas > max_impulse_candles",
+        "config": {
+          "max_impulse_candles_default": 3,
+          "max_impulse_candles_strong_default": 5,
+          "max_impulse_candles_btc": 3,
+          "max_impulse_candles_strong_btc": 6
+        }
+      }
+    ],
+    "day_mode_session_guard": [
+      {
+        "reason_code": "SESSION_GUARD_BLOCK",
+        "reason_template": "Guard Block: Daily Limit | Cooldown Active | Directional Limit",
+        "descripcion_es": "Bloqueo por límites de sesión y anti sobreoperación.",
+        "severidad": "HARD",
+        "condicion": "Falla alguno de los límites de sesión",
+        "config": {
+          "enforce_max_trades_per_day": false,
+          "max_trades_per_day": 8,
+          "session_limit_scope": "symbol",
+          "cooldown_on_sl_enabled": true,
+          "cooldown_min": 15,
+          "cooldown_on_sl_directional": true,
+          "cooldown_on_sl_bypass_strong_adx": true,
+          "cooldown_on_sl_skip_if_adx": 30.0,
+          "directional_cooldown_enabled": true,
+          "directional_cooldown_hours": 6.0,
+          "directional_cooldown_hours_mid": 3.0,
+          "directional_cooldown_hours_strong": 1.0,
+          "directional_cooldown_adx_mid": 20.0,
+          "directional_cooldown_adx_strong": 30.0
+        }
+      }
+    ],
+    "day_mode_guardrail": [
+      {
+        "reason_code": "GUARDRAIL_BLOCK",
+        "reason_template": "Guardrail Block: SL_HIT X/Y [scope]",
+        "descripcion_es": "Bloqueo por racha de SL recientes en DAY_MODE.",
+        "severidad": "HARD",
+        "condicion": "SL_HIT en lookback >= umbral",
+        "config": {
+          "enabled": false,
+          "lookback_trades": 6,
+          "max_sl_hit_in_lookback": 5,
+          "min_trades": 4,
+          "window_hours": 24,
+          "directional": true,
+          "directional_fallback_global": true,
+          "reset_on_tp": true
+        }
+      }
+    ],
+    "countertrend": [
+      {
+        "reason_code": "COUNTERTREND_SHORT_BLOCK_BULL",
+        "reason_template": "COUNTERTREND_SHORT_BLOCK_BULL_CONTEXT",
+        "descripcion_es": "Bloquea SHORT contra contexto alcista macro.",
+        "severidad": "HARD",
+        "condicion": "signal=SHORT y contexto bull=true",
+        "config": {
+          "enabled": true,
+          "adx_min_default": 20.0,
+          "adx_min_btc": 19.0,
+          "transition_gap_max_pct_default": 0.0015,
+          "transition_gap_max_pct_btc": 0.0018,
+          "block_short_in_bull": true
+        }
+      },
+      {
+        "reason_code": "COUNTERTREND_LONG_BLOCK_BEAR",
+        "reason_template": "COUNTERTREND_LONG_BLOCK_BEAR_CONTEXT",
+        "descripcion_es": "Bloquea LONG contra contexto bajista macro.",
+        "severidad": "HARD",
+        "condicion": "signal=LONG y contexto bear=true",
+        "config": {
+          "block_long_in_bear": false
+        }
+      }
+    ],
+    "alpha_governance": [
+      {
+        "reason_code": "ALPHA_GOV_BLOCK(structure)",
+        "reason_template": "ALPHA_GOV_BLOCK(structure): <reason>",
+        "descripcion_es": "ALPHA bloqueado por filtro de estructura.",
+        "severidad": "HARD/SOFT según subfiltro",
+        "condicion": "Falla estructura y no aplica override seguro",
+        "config": {
+          "alpha_mandatory_filters_default": [
+            "structure",
+            "session_guard"
+          ],
+          "alpha_bypass_filters_default": [
+            "quality",
+            "timing"
+          ]
+        }
+      },
+      {
+        "reason_code": "ALPHA_GOV_BLOCK(quality)",
+        "reason_template": "ALPHA_GOV_BLOCK(quality): <reason>",
+        "descripcion_es": "ALPHA bloqueado por calidad de tendencia.",
+        "severidad": "SOFT",
+        "condicion": "Falla quality cuando quality no está bypassed",
+        "config": {}
+      },
+      {
+        "reason_code": "ALPHA_GOV_BLOCK(timing)",
+        "reason_template": "ALPHA_GOV_BLOCK(timing): <reason>",
+        "descripcion_es": "ALPHA bloqueado por timing.",
+        "severidad": "SOFT/HARD según subfiltro timing",
+        "condicion": "Falla timing cuando timing no está bypassed",
+        "config": {}
+      },
+      {
+        "reason_code": "ALPHA_GOV_BLOCK(session_guard)",
+        "reason_template": "ALPHA_GOV_BLOCK(session_guard): <reason>",
+        "descripcion_es": "ALPHA bloqueado por límites de sesión.",
+        "severidad": "HARD",
+        "condicion": "Falla session_guard",
+        "config": {}
+      }
+    ],
+    "routing_ejecucion": [
+      {
+        "reason_code": "CONFIDENCE_SUB80",
+        "reason_template": "Sub80 Signal: conf < exec threshold",
+        "descripcion_es": "Confianza bajo umbral de ejecución SWING.",
+        "severidad": "SOFT",
+        "condicion": "confidence < SWING_PRIMARY_EXEC_THRESHOLD",
+        "config": {
+          "SWING_PRIMARY_EXEC_THRESHOLD": 0.8
+        }
+      },
+      {
+        "reason_code": "CONFIDENCE_SUB80_SHADOW",
+        "reason_template": "Sub80 Signal (shadow)",
+        "descripcion_es": "Señal sub80 elegible para shadow pero no ejecutable live.",
+        "severidad": "SOFT",
+        "condicion": "shadow_candidate=true y ALLOW_SUB80_EXECUTION=false",
+        "config": {
+          "ENABLE_SHADOW_SUB80": true,
+          "SHADOW_SUB80_THRESHOLD": 0.75,
+          "SHADOW_SUB80_ADX_MIN": 30.0,
+          "SHADOW_SUB80_ALLOW_ORIGINS": [
+            "TREND",
+            "ALPHA_EXPANSION"
+          ],
+          "ALLOW_SUB80_EXECUTION": false,
+          "ALLOW_SUB80_SYMBOLS": [
+            "BTCUSDT"
+          ]
+        }
+      },
+      {
+        "reason_code": "ROLLOUT_BLOCK",
+        "reason_template": "Rollout Block: SHADOW_STAGE | not enabled in CANARY",
+        "descripcion_es": "Bloqueo por stage/allowlist de rollout.",
+        "severidad": "HARD",
+        "condicion": "_is_rollout_live_allowed=false",
+        "config": {
+          "ROLLOUT_STAGE": "FULL",
+          "ROLLOUT_CANARY_1_SYMBOLS": [
+            "BTCUSDT"
+          ],
+          "ROLLOUT_CANARY_3_SYMBOLS": [
+            "BTCUSDT",
+            "ETHUSDT",
+            "SOLUSDT"
+          ],
+          "ROLLOUT_ENFORCE_DAY_MODE": true,
+          "ROLLOUT_ENFORCE_SWING_MODE": true
+        }
+      },
+      {
+        "reason_code": "ROLLOUT_AUTO_GUARD_BLOCK",
+        "reason_template": "Rollout Auto-Guard: SL_HIT X/Y",
+        "descripcion_es": "Bloqueo automático por desempeño reciente degradado.",
+        "severidad": "HARD",
+        "condicion": "SL_HIT >= max_sl dentro de lookback/ventana",
+        "config": {
+          "enabled": true,
+          "lookback": 6,
+          "max_sl": 4,
+          "min_trades": 4,
+          "window_hours": 24
+        }
+      },
+      {
+        "reason_code": "SWING_MODE_GUARDRAIL",
+        "reason_template": "Guardrail Block: SL_HIT X/Y",
+        "descripcion_es": "Guardrail de pérdidas recientes en SWING.",
+        "severidad": "HARD",
+        "condicion": "SL_HIT en SWING lookback >= umbral",
+        "config": {
+          "enabled": false,
+          "lookback": 6,
+          "max_sl": 5,
+          "window_hours": 24
+        }
+      },
+      {
+        "reason_code": "BOT_OFF",
+        "reason_template": "Bot OFF: cliente OKX no disponible",
+        "descripcion_es": "No hay cliente OKX inicializado.",
+        "severidad": "INFO",
+        "condicion": "okx_bot inexistente",
+        "config": {}
+      },
+      {
+        "reason_code": "ASSET_TRADING_INACTIVE",
+        "reason_template": "Asset OFF: ejecución desactivada para este símbolo",
+        "descripcion_es": "El activo está deshabilitado para trading.",
+        "severidad": "INFO",
+        "condicion": "asset.is_trading_active=false",
+        "config": {}
+      },
+      {
+        "reason_code": "EXECUTION_SKIPPED",
+        "reason_template": "Execution skipped by routing",
+        "descripcion_es": "Ruta de ejecución omitida por lógica de enrutamiento.",
+        "severidad": "INFO",
+        "condicion": "No se cumple ruta live aunque existe señal",
+        "config": {}
+      },
+      {
+        "reason_code": "UNROUTED_SIGNAL",
+        "reason_template": "Signal registrada sin ruta de ejecución final",
+        "descripcion_es": "Fallback defensivo cuando ninguna ruta define ejecución final.",
+        "severidad": "INFO",
+        "condicion": "execution_type quedó PENDING y se normaliza a SIGNAL_ONLY_UNROUTED",
+        "config": {}
+      },
+      {
+        "reason_code": "ENTRY_STRUCTURING_ERROR",
+        "reason_template": "Structuring Error: Could not calculate Limit Price",
+        "descripcion_es": "No se pudo construir orden límite de entrada.",
+        "severidad": "HARD",
+        "condicion": "build_limit_order devuelve None",
+        "config": {
+          "entry_retrace_ratio_default": 0.5,
+          "entry_retrace_ratio_strong_default": 0.25,
+          "max_entry_gap_pct_default": 0.002,
+          "max_entry_gap_pct_strong_default": 0.0006
+        }
+      }
+    ]
+  }
+}

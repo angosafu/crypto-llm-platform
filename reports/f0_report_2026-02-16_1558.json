@@ -1,0 +1,364 @@
+{
+  "generated_at_utc": "2026-02-16 15:58:26 UTC",
+  "totals": {
+    "bot_signals": 24694,
+    "signal_performance": 5922
+  },
+  "execution_counts": {
+    "all": [
+      {
+        "execution_type": "STANDARD",
+        "qty": 3114
+      },
+      {
+        "execution_type": "DAY_MODE_BLOCKED",
+        "qty": 1670
+      },
+      {
+        "execution_type": "DAY_MODE",
+        "qty": 478
+      },
+      {
+        "execution_type": "PENDING",
+        "qty": 425
+      },
+      {
+        "execution_type": "SWING_MODE",
+        "qty": 235
+      }
+    ],
+    "last_24h": [
+      {
+        "execution_type": "DAY_MODE_BLOCKED",
+        "qty": 219
+      },
+      {
+        "execution_type": "PENDING",
+        "qty": 72
+      }
+    ],
+    "last_7d": [
+      {
+        "execution_type": "DAY_MODE_BLOCKED",
+        "qty": 998
+      },
+      {
+        "execution_type": "PENDING",
+        "qty": 425
+      },
+      {
+        "execution_type": "DAY_MODE",
+        "qty": 15
+      }
+    ]
+  },
+  "winrate": {
+    "all": [
+      {
+        "execution_type": "DAY_MODE",
+        "tp_hits": 180,
+        "sl_hits": 190
+      }
+    ],
+    "last_7d": []
+  },
+  "day_mode_block_reasons_24h": [
+    {
+      "block_reason": "Guardrail Block: SL_HIT 6/6",
+      "qty": 94
+    },
+    {
+      "block_reason": "Guardrail Block: SL_HIT 5/6",
+      "qty": 36
+    },
+    {
+      "block_reason": "ALIGNMENT_MISMATCH_EMAS (EMA50 < EMA200)",
+      "qty": 25
+    },
+    {
+      "block_reason": "ALIGNMENT_MISMATCH_EMAS (EMA50 > EMA200)",
+      "qty": 11
+    },
+    {
+      "block_reason": "STRUCTURE_MISMATCH_EMA200 (Price < EMA200)",
+      "qty": 8
+    },
+    {
+      "block_reason": "Guardrail Block: SL_HIT 3/6",
+      "qty": 6
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0101 > 0.0015",
+      "qty": 3
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0136 > 0.0015",
+      "qty": 2
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0057 > 0.0015",
+      "qty": 2
+    },
+    {
+      "block_reason": "OKX Error: Client Error: okx price of TRX/USDT:USDT must be greater than minimum price precision of 0.00001",
+      "qty": 2
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0157 > 0.0015",
+      "qty": 1
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0150 > 0.0015",
+      "qty": 1
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0139 > 0.0015",
+      "qty": 1
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0120 > 0.0015",
+      "qty": 1
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0113 > 0.0015",
+      "qty": 1
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0108 > 0.0015",
+      "qty": 1
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0102 > 0.0015",
+      "qty": 1
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0100 > 0.0015",
+      "qty": 1
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0096 > 0.0015",
+      "qty": 1
+    },
+    {
+      "block_reason": "PULLBACK_TOO_FAR: 0.0092 > 0.0015",
+      "qty": 1
+    }
+  ],
+  "assets": [
+    {
+      "symbol": "ADAUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "AVAXUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "BIGTIMEUSDT",
+      "is_active": 1,
+      "is_trading_active": 0
+    },
+    {
+      "symbol": "BNBUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "BTCUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "is_active": 1,
+      "is_trading_active": 0
+    },
+    {
+      "symbol": "ETHUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "INJUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "LINKUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "NEARUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "PEPEUSDT",
+      "is_active": 1,
+      "is_trading_active": 0
+    },
+    {
+      "symbol": "SHIBUSDT",
+      "is_active": 1,
+      "is_trading_active": 0
+    },
+    {
+      "symbol": "SOLUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "SUIUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "TRXUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "WUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "XLMUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    },
+    {
+      "symbol": "XRPUSDT",
+      "is_active": 1,
+      "is_trading_active": 1
+    }
+  ],
+  "telemetry": {
+    "day_mode_evals": {
+      "exists": true,
+      "lines": 338,
+      "stage_counts": {
+        "structure": 85,
+        "guardrail": 243,
+        "alpha": 10
+      },
+      "blocked_reasons_top": [
+        [
+          "Guardrail Block: SL_HIT 6/6",
+          135
+        ],
+        [
+          "Guardrail Block: SL_HIT 5/6",
+          68
+        ],
+        [
+          "ALIGNMENT_MISMATCH_EMAS (EMA50 < EMA200)",
+          25
+        ],
+        [
+          "Guardrail Block: SL_HIT 3/6",
+          20
+        ],
+        [
+          "Guardrail Block: SL_HIT 4/6",
+          20
+        ],
+        [
+          "ALIGNMENT_MISMATCH_EMAS (EMA50 > EMA200)",
+          14
+        ],
+        [
+          "STRUCTURE_MISMATCH_EMA200 (Price < EMA200)",
+          8
+        ],
+        [
+          "STRUCTURE_MISMATCH_EMA200 (Price > EMA200)",
+          7
+        ],
+        [
+          "PULLBACK_TOO_FAR: 0.0101 > 0.0015",
+          3
+        ],
+        [
+          "PULLBACK_TOO_FAR: 0.0031 > 0.0015",
+          2
+        ],
+        [
+          "PULLBACK_TOO_FAR: 0.0071 > 0.0015",
+          2
+        ],
+        [
+          "PULLBACK_TOO_FAR: 0.0136 > 0.0015",
+          2
+        ],
+        [
+          "PULLBACK_TOO_FAR: 0.0057 > 0.0015",
+          2
+        ],
+        [
+          "PULLBACK_TOO_FAR: 0.0113 > 0.0015",
+          1
+        ],
+        [
+          "PULLBACK_TOO_FAR: 0.0045 > 0.0015",
+          1
+        ],
+        [
+          "PULLBACK_TOO_FAR: 0.0081 > 0.0015",
+          1
+        ],
+        [
+          "PULLBACK_TOO_FAR: 0.0087 > 0.0015",
+          1
+        ],
+        [
+          "PULLBACK_TOO_FAR: 0.0076 > 0.0015",
+          1
+        ],
+        [
+          "PULLBACK_TOO_FAR: 0.0150 > 0.0015",
+          1
+        ],
+        [
+          "PULLBACK_TOO_FAR: 0.0102 > 0.0015",
+          1
+        ]
+      ],
+      "executed_stage_counts": {
+        "alpha": 10
+      },
+      "last_event": {
+        "ts": "2026-02-16T15:53:16.815435",
+        "symbol": "ADAUSDT",
+        "stage": "structure",
+        "executed": false,
+        "reason": "PULLBACK_TOO_FAR: 0.0061 > 0.0015",
+        "signal_type": "ENTRY_SHORT",
+        "adx_15m": 18.274704434819768,
+        "continuation_regime": false
+      }
+    },
+    "swing_shadow_eval": {
+      "exists": true,
+      "lines": 1,
+      "shadow_candidate_true": 0,
+      "would_execute_true": 0,
+      "last_event": {
+        "ts": "2026-02-16T15:31:47.590135",
+        "symbol": "BTCUSDT",
+        "confidence": 0.0833,
+        "primary_threshold": 0.8,
+        "shadow_threshold": 0.75,
+        "adx_15m": 100.0,
+        "origin": "TREND",
+        "signal": "ENTRY_SHORT",
+        "shadow_candidate": false,
+        "allow_sub80_live": false,
+        "would_execute": false
+      }
+    }
+  }
+}

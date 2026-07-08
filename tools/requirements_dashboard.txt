@@ -1,0 +1,6 @@
+streamlit==1.28.0
+pandas>=2.0.0
+plotly>=5.17.0
+sqlalchemy>=2.0.0
+python-dateutil>=2.8.2
+portalocker>=2.8.2

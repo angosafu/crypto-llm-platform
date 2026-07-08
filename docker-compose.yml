@@ -1,0 +1,56 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: crypto
+      POSTGRES_PASSWORD: crypto_pass
+      POSTGRES_DB: cryptodb
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg2://crypto:crypto_pass@db:5432/cryptodb
+      LLM_SERVICE_URL: http://llm-service:8002/generate
+    depends_on:
+      - db
+      - llm-service
+    ports:
+      - "8000:8000"
+
+  worker-ingest:
+    build: ./worker
+    command: [ "python", "worker_ingest.py" ]
+    environment:
+      DATABASE_URL: postgresql+psycopg2://crypto:crypto_pass@db:5432/cryptodb
+    depends_on:
+      - db
+
+  worker-bot:
+    build: ./worker
+    command: [ "python", "worker_bot.py" ]
+    environment:
+      DATABASE_URL: postgresql+psycopg2://crypto:crypto_pass@db:5432/cryptodb
+    depends_on:
+      - db
+
+  llm-service:
+    build: ./llm-service
+    ports:
+      - "8002:8002"
+    # aquí dentro tú montas GPT-OSS 20B (vLLM, TGI, etc.)
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+
+volumes:
+  db_data:

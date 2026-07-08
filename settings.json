@@ -1,0 +1,251 @@
+{
+    "day_mode": false,
+    "morning_shield_enabled": false,
+    "execution_experiments": {
+        "ROLLOUT_STAGE": "FULL",
+        "ROLLOUT_CANARY_1_SYMBOLS": [
+            "BTCUSDT"
+        ],
+        "ROLLOUT_CANARY_3_SYMBOLS": [
+            "BTCUSDT",
+            "ETHUSDT",
+            "SOLUSDT"
+        ],
+        "ROLLOUT_ENFORCE_DAY_MODE": true,
+        "ROLLOUT_ENFORCE_SWING_MODE": true,
+        "GUARDRAIL_ENABLED": false,
+        "GUARDRAIL_LOOKBACK_TRADES": 6,
+        "GUARDRAIL_MAX_SL_HIT_IN_LOOKBACK": 5,
+        "GUARDRAIL_MIN_TRADES": 4,
+        "ALLOW_SUB80_EXECUTION": false,
+        "ALLOW_SUB80_SYMBOLS": [
+            "BTCUSDT"
+        ],
+        "DAY_MIN_EXEC_CONFIDENCE": 0.5,
+        "ROLLOUT_AUTO_GUARD_ENABLED": true,
+        "ROLLOUT_AUTO_GUARD_MAX_SL": 4,
+        "ROLLOUT_AUTO_GUARD_MIN_TRADES": 4,
+        "ROLLOUT_AUTO_GUARD_WINDOW_HOURS": 24,
+        "DAY_SYMBOL_OVERRIDES": {
+            "BTCUSDT": {
+                "min_sl_distance_pct": 0.015,
+                "day_min_exec_confidence": 0.35,
+                "day_ema20_pullback_pct": 0.003,
+                "day_ema20_pullback_pct_strong": 0.006,
+                "pullback_soft_override_max_ratio": 1.24,
+                "pullback_soft_override_max_excess_pct": 0.0007,
+                "day_pullback_trend_slope_min_ema50_long": 0,
+                "day_pullback_trend_slope_min_ema200_long": -5e-05,
+                "alignment_relax_max_dist_pct": 0.015,
+                "pullback_soft_override_size_multiplier": 0.7,
+                "ema200_near_override_adx_floor": 13.6,
+                "dual_vwap_mode": "LIVE",
+                "vwap_secondary_window": 24,
+                "vwap_secondary_tolerance_pct": 0.00045
+            },
+            "ETHUSDT": {
+                "min_sl_distance_pct": 0.015,
+                "pullback_soft_override_max_ratio": 1.2,
+                "pullback_soft_override_max_excess_pct": 0.0005,
+                "pullback_soft_override_size_multiplier": 0.66,
+                "ema200_near_override_adx_floor": 13.9,
+                "dual_vwap_mode": "LIVE",
+                "vwap_secondary_window": 24,
+                "vwap_secondary_tolerance_pct": 0.0004
+            },
+            "SOLUSDT": {
+                "min_sl_distance_pct": 0.02,
+                "pullback_soft_override_max_ratio": 1.22,
+                "pullback_soft_override_max_excess_pct": 0.00055,
+                "pullback_soft_override_size_multiplier": 0.68,
+                "ema200_near_override_adx_floor": 13.8,
+                "dual_vwap_mode": "LIVE",
+                "vwap_secondary_window": 24,
+                "vwap_secondary_tolerance_pct": 0.00042
+            },
+            "BNBUSDT": {
+                "min_sl_distance_pct": 0.02,
+                "pullback_soft_override_max_ratio": 1.21,
+                "pullback_soft_override_max_excess_pct": 0.00058,
+                "pullback_soft_override_size_multiplier": 0.67,
+                "ema200_near_override_adx_floor": 13.8,
+                "dual_vwap_mode": "LIVE",
+                "vwap_secondary_window": 24,
+                "vwap_secondary_tolerance_pct": 0.00048
+            },
+            "XRPUSDT": {
+                "min_sl_distance_pct": 0.02,
+                "pullback_soft_override_max_ratio": 1.21,
+                "pullback_soft_override_max_excess_pct": 0.0006,
+                "pullback_soft_override_size_multiplier": 0.66,
+                "ema200_near_override_adx_floor": 13.9,
+                "dual_vwap_mode": "LIVE",
+                "vwap_secondary_window": 24,
+                "vwap_secondary_tolerance_pct": 0.0005
+            },
+            "ADAUSDT": {
+                "min_sl_distance_pct": 0.02,
+                "pullback_soft_override_max_ratio": 1.2,
+                "pullback_soft_override_max_excess_pct": 0.00062,
+                "pullback_soft_override_size_multiplier": 0.65,
+                "ema200_near_override_adx_floor": 14,
+                "dual_vwap_mode": "LIVE",
+                "vwap_secondary_window": 24,
+                "vwap_secondary_tolerance_pct": 0.00052
+            },
+            "DOGEUSDT": {
+                "min_sl_distance_pct": 0.025,
+                "pullback_soft_override_max_ratio": 1.2,
+                "pullback_soft_override_max_excess_pct": 0.00064,
+                "pullback_soft_override_size_multiplier": 0.65,
+                "ema200_near_override_adx_floor": 14,
+                "dual_vwap_mode": "LIVE",
+                "vwap_secondary_window": 24,
+                "vwap_secondary_tolerance_pct": 0.00055
+            },
+            "TRXUSDT": {
+                "min_sl_distance_pct": 0.02,
+                "pullback_soft_override_max_ratio": 1.2,
+                "pullback_soft_override_max_excess_pct": 0.00062,
+                "pullback_soft_override_size_multiplier": 0.65,
+                "ema200_near_override_adx_floor": 14,
+                "dual_vwap_mode": "LIVE",
+                "vwap_secondary_window": 24,
+                "vwap_secondary_tolerance_pct": 0.00054
+            },
+            "AVAXUSDT": {
+                "min_sl_distance_pct": 0.02,
+                "pullback_soft_override_max_ratio": 1.19,
+                "pullback_soft_override_max_excess_pct": 0.00068,
+                "pullback_soft_override_size_multiplier": 0.62,
+                "ema200_near_override_adx_floor": 14.2,
+                "dual_vwap_mode": "LIVE",
+                "vwap_secondary_window": 30,
+                "vwap_secondary_tolerance_pct": 0.00068
+            },
+            "LINKUSDT": {
+                "min_sl_distance_pct": 0.02,
+                "pullback_soft_override_max_ratio": 1.19,
+                "pullback_soft_override_max_excess_pct": 0.0007,
+                "pullback_soft_override_size_multiplier": 0.62,
+                "ema200_near_override_adx_floor": 14.2,
+                "dual_vwap_mode": "LIVE",
+                "vwap_secondary_window": 30,
+                "vwap_secondary_tolerance_pct": 0.0007
+            },
+            "INJUSDT": {
+                "min_sl_distance_pct": 0.025,
+                "pullback_soft_override_max_ratio": 1.18,
+                "pullback_soft_override_max_excess_pct": 0.00074,
+                "pullback_soft_override_size_multiplier": 0.6,
+                "ema200_near_override_adx_floor": 14.4,
+                "dual_vwap_mode": "LIVE",
+                "vwap_secondary_window": 30,
+                "vwap_secondary_tolerance_pct": 0.00075
+            },
+            "SUIUSDT": {
+                "min_sl_distance_pct": 0.025,
+                "pullback_soft_override_max_ratio": 1.18,
+                "pullback_soft_override_max_excess_pct": 0.00076,
+                "pullback_soft_override_size_multiplier": 0.6,
+                "ema200_near_override_adx_floor": 14.4,
+                "dual_vwap_mode": "LIVE",
+                "vwap_secondary_window": 30,
+                "vwap_secondary_tolerance_pct": 0.00078
+            },
+            "NEARUSDT": {
+                "min_sl_distance_pct": 0.025,
+                "pullback_soft_override_max_ratio": 1.18,
+                "pullback_soft_override_max_excess_pct": 0.00078,
+                "pullback_soft_override_size_multiplier": 0.6,
+                "ema200_near_override_adx_floor": 14.5,
+                "dual_vwap_mode": "LIVE",
+                "vwap_secondary_window": 30,
+                "vwap_secondary_tolerance_pct": 0.0008
+            },
+            "XLMUSDT": {
+                "min_sl_distance_pct": 0.025,
+                "pullback_soft_override_max_ratio": 1.18,
+                "pullback_soft_override_max_excess_pct": 0.0008,
+                "pullback_soft_override_size_multiplier": 0.59,
+                "ema200_near_override_adx_floor": 14.5,
+                "dual_vwap_mode": "LIVE",
+                "vwap_secondary_window": 30,
+                "vwap_secondary_tolerance_pct": 0.00082
+            },
+            "SHIBUSDT": {
+                "min_sl_distance_pct": 0.025,
+                "pullback_soft_override_max_ratio": 1.16,
+                "pullback_soft_override_max_excess_pct": 0.00095,
+                "pullback_soft_override_size_multiplier": 0.55,
+                "ema200_near_override_adx_floor": 14.8,
+                "dual_vwap_mode": "SHADOW",
+                "vwap_secondary_window": 36,
+                "vwap_secondary_tolerance_pct": 0.0011
+            },
+            "PEPEUSDT": {
+                "min_sl_distance_pct": 0.025,
+                "pullback_soft_override_max_ratio": 1.16,
+                "pullback_soft_override_max_excess_pct": 0.00095,
+                "pullback_soft_override_size_multiplier": 0.55,
+                "ema200_near_override_adx_floor": 14.8,
+                "dual_vwap_mode": "SHADOW",
+                "vwap_secondary_window": 36,
+                "vwap_secondary_tolerance_pct": 0.0011
+            },
+            "BIGTIMEUSDT": {
+                "min_sl_distance_pct": 0.025,
+                "pullback_soft_override_max_ratio": 1.17,
+                "pullback_soft_override_max_excess_pct": 0.0009,
+                "pullback_soft_override_size_multiplier": 0.56,
+                "ema200_near_override_adx_floor": 14.7,
+                "dual_vwap_mode": "SHADOW",
+                "vwap_secondary_window": 36,
+                "vwap_secondary_tolerance_pct": 0.001
+            },
+            "WUSDT": {
+                "min_sl_distance_pct": 0.025,
+                "pullback_soft_override_max_ratio": 1.17,
+                "pullback_soft_override_max_excess_pct": 0.0009,
+                "pullback_soft_override_size_multiplier": 0.56,
+                "ema200_near_override_adx_floor": 14.7,
+                "dual_vwap_mode": "SHADOW",
+                "vwap_secondary_window": 36,
+                "vwap_secondary_tolerance_pct": 0.001
+            }
+        },
+        "ROLLOUT_AUTO_GUARD_LOOKBACK": 6,
+        "ENTRY_BURST_GUARD_ENABLED": true,
+        "ENTRY_BURST_WINDOW_MINUTES": 5,
+        "ENTRY_BURST_MAX_ENTRIES": 2,
+        "ENTRY_BURST_SCOPE": "LANE",
+        "GROUP_EXPOSURE_GUARD_ENABLED": true,
+        "GROUP_MAX_ACTIVE": {
+            "GROUP_A": 3,
+            "GROUP_B": 3,
+            "GROUP_C": 3
+        },
+        "HIGH_VOL_SHADOW_ENABLED": true,
+        "HIGH_VOL_ATR_PCT_THRESHOLD": 0.55,
+        "HIGH_VOL_ALLOWLIST_SYMBOLS": [
+            "BTCUSDT",
+            "ETHUSDT",
+            "SOLUSDT"
+        ],
+        "HIGH_VOL_ENFORCE_DAY_MODE": true,
+        "HIGH_VOL_ENFORCE_SWING_MODE": true,
+        "ANTI_CHASE_ENABLED": true,
+        "ANTI_CHASE_ATR_MULT": 0.8,
+        "ANTI_CHASE_MIN_PCT": 0.0008,
+        "ANTI_CHASE_MAX_PCT": 0.0035,
+        "ANTI_CHASE_ENFORCE_DAY_MODE": true,
+        "ANTI_CHASE_ENFORCE_SWING_MODE": true,
+        "EXEC_LEVERAGE_DAY": 6,
+        "EXEC_LEVERAGE_SWING": 8,
+        "EXEC_MARGIN_PCT_DAY": 0.1,
+        "EXEC_MARGIN_PCT_SWING": 0.1,
+        "EXEC_MARGIN_PCT_MIN": 0.02,
+        "EXEC_MARGIN_PCT_MAX": 0.12,
+        "EXEC_MIN_SL_PCT": 0.025
+    }
+}

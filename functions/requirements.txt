@@ -1,0 +1,4 @@
+fastapi==0.110.0
+uvicorn==0.30.0
+functions-framework==3.5.0
+firebase-admin==6.5.0
